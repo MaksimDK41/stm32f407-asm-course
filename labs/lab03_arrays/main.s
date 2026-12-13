@@ -4,16 +4,30 @@
 .global main
 
 .data
-@ TODO: Declare the input and destination arrays required by your variant.
-@ TODO: Use .balign 4 before each word array.
+.balign 4
+numbers:
+    .word 10, 20, 30, 40, 50
 
 .text
 .type main, %function
 .thumb_func
 main:
-    @ TODO: Implement your variant using explicit loads and stores.
-    @ TODO: Preserve original values until their last use; do not use loops.
-    nop
+    ldr r0, =numbers
+
+    ldr r1, [r0, #16]
+    ldr r2, [r0, #12]
+    str r2, [r0, #16]
+
+    ldr r3, [r0, #8]
+    str r3, [r0, #12]
+
+    ldr r4, [r0, #4]
+    str r4, [r0, #8]
+
+    ldr r5, [r0, #0]
+    str r5, [r0, #4]
+
+    str r1, [r0, #0]
 
 stop:
     nop
