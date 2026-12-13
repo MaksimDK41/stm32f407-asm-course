@@ -266,3 +266,66 @@ Preserve these instructions. Include `screenshots/debug_registers.png` and
 Open a PR from `lab02` to `master` in your own fork and send the instructor its
 URL. Merge only after instructor approval, as described in the student workflow.
 Do not commit generated build files.
+
+## Student report
+
+- **ПІБ:** Морозенко Максим Олександрович
+- **Github:** MaksimDK41
+- **Варіант:** 5
+
+### 1. Приклади
+
+1. **memory_store:** після `STR` у пам'яті 42, байти `2A 00 00 00`. R1 = `0x2A`.
+
+   ![Приклад 1](screenshots/example1_memory_store.png)
+
+2. **memory_load_sizes:** байти `78 56 34 12`. R1 = `0x12345678`, R2 = `0x78`, R3 = `0x5678`.
+
+   ![Приклад 2](screenshots/example2_memory_load_sizes.png)
+
+3. **memory_store_sizes:** байти по кроках: `12 00 00 00`, `12 34 00 00`, `12 34 CD AB`, `78 56 34 12`. R2 = `0xABCD3412`.
+
+   ![Приклад 3](screenshots/example3_memory_store_sizes.png)
+
+4. **memory_addressing:** R1 = 20 (R0 без змін), R2 = 10 (R0 = base + 4), R3 = 30 (R0 = base + 8).
+
+   ![Приклад 4](screenshots/example4_memory_addressing.png)
+
+5. **memory_variables:** R1 = 42, R2 = 15, R3 = 57, у `C` записано 57.
+
+   ![Приклад 5](screenshots/example5_memory_variables.png)
+
+### 2. Завдання за варіантом
+
+X = 96 (`0x60`), Y = 28 (`0x1C`). Значення записано в `A` і `B`, прочитано з пам'яті, додано, результат записано в `C`.
+
+A + B = 96 + 28 = 124 = `0x7C`.
+
+| Об'єкт | Адреса | Очікуване слово | Очікувані байти | Отримане слово |
+|---|---|---|---|---|
+| A | `0x20000000` | `0x00000060` | `60 00 00 00` | `0x00000060` |
+| B | `0x20000004` | `0x0000001C` | `1C 00 00 00` | `0x0000001C` |
+| C | `0x20000008` | `0x0000007C` | `7C 00 00 00` | `0x0000007C` |
+
+| Регістр | Вміст | Очікувано | На платі |
+|---|---|---|---|
+| R1 | A | `0x60` | `0x60` |
+| R2 | B | `0x1C` | `0x1C` |
+| R3 | A + B | `0x7C` | `0x7C` |
+
+![Регістри](screenshots/debug_registers.png)
+
+![Пам'ять](screenshots/debug_memory.png)
+
+### 3. Відповіді на контрольні питання
+
+Адреса — номер байта в пам'яті, вміст — значення за цією адресою. `LDR R0, =A` кладе в R0 адресу `A`, `LDR R1, [R0]` читає значення за цією адресою.
+
+**Режими адресації.**
+- `[R0, #4]` (offset): звернення за R0 + 4, R0 не змінюється.
+- `[R0, #4]!` (pre-indexed): R0 стає R0 + 4, потім звернення за новою адресою.
+- `[R0], #4` (post-indexed): звернення за R0, потім R0 стає R0 + 4.
+
+### Висновок
+
+Сума A + B = 124 збіглася з розрахунковим значенням. Значення записано в RAM, прочитано з пам'яті та додано, результат збережено в `C`. У пам'яті число 124 зберігається як `7C 00 00 00`, молодший байт лежить за меншою адресою. Змінні A, B і C розташовані послідовно з кроком 4 байти.
